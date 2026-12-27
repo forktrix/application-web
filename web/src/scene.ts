@@ -29,7 +29,8 @@ const ease = (t: number, a: number, b: number) => MathUtils.smootherstep(t, a, b
 const during = (t: number, a: number, b: number, c: number, d: number) => ease(t, a, b) * (1 - ease(t, c, d));
 
 export interface Machine {
-  set(t: number): void;
+  /** Go to a place in the story: smoothly, or at once. */
+  set(t: number, now?: boolean): void;
   point(x: number, y: number): void;
   resize(): void;
   play(on: boolean): void;
@@ -398,7 +399,7 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
 
   resize();
   return {
-    set(n) { goal = n; if (still) draw(0); },
+    set(n, now) { goal = n; if (now) t = n; if (still || now) draw(0); },
     point(x, y) { gx = still ? 0 : x; gy = still ? 0 : y; },
     resize,
     play(on) {

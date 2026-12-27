@@ -22,6 +22,7 @@
   "scripts": {
     "dev": "npm run build && npm run db:local && wrangler dev --port 4810 --ip 127.0.0.1",
     "build": "node scripts/content.ts && vite build",
+    "film": "node scripts/film.ts",
     "test": "npm run build && node --test tests/*.test.ts",
     "check": "node scripts/content.ts && tsc -p . && tsc -p server",
     "db:local": "wrangler d1 migrations apply forktrix --local",

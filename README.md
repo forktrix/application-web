@@ -92,3 +92,11 @@ npm test         accounts, email, permissions and publishing, on an empty copy o
 Apache License 2.0. See `LICENSE`.
 
 The circuit board is "Circuit Board" by Benny Weimer, from Poly Haven, released under CC0. The fonts are Archivo, Inter and Geist Mono, under the SIL Open Font License.
+
+## The film of the front page
+
+The 3D scene takes a while to download on a first visit. Until it is ready, `web/src/film.ts` plays small pictures of it that follow the scrolling (`public/story-wide.bin` and `public/story-tall.bin`). Browsers without 3D keep the film. After a change to `web/src/scene.ts`, make them again:
+
+```
+npm run build && npm run film && npm run build
+```

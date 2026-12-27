@@ -2,9 +2,12 @@
 import { $, $$ } from "./common.ts";
 import type { Machine } from "./scene.ts";
 import { STACKED } from "./layout.ts";
+import { createFilm, type Film } from "./film.ts";
 
 const stacked = matchMedia(STACKED), story = $(".story"), stage = $(".stage"), beats = $$(".beat"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let machine: Machine | null = null;
+// Until the 3D is here, which takes a while on a first visit, a small film of it follows the scrolling.
+let film: Film | null = createFilm($<HTMLImageElement>(".poster", stage), stacked.matches ? "/story-tall.bin" : "/story-wide.bin", still, () => scrolled());
 
 const texts = beats.map((b) => b.querySelector<HTMLElement>(":scope > div") ?? b);
 
@@ -24,10 +27,12 @@ function scrolled() {
     return;
   }
   const t = position(), past = story.getBoundingClientRect().bottom < 60;
-  document.body.dataset.tone = past ? "light" : t < 0.35 || !machine ? "orange" : t < 3.5 ? "paper" : "dark";
+  machine?.set(t);
+  film?.set(t);
+  const seen = film ? film.shown() : t; // the colours follow the picture that is really there
+  document.body.dataset.tone = past ? "light" : seen < 0.35 ? "orange" : seen < 3.5 ? "paper" : "dark";
   // A text fades as it leaves, so it never sits on top of the machine.
   texts.forEach((x, i) => (x.style.opacity = i === 4 && t >= 4 ? "1" : String(Math.max(0, Math.min(1, (0.52 - Math.abs(t - i)) / 0.2)))));
-  machine?.set(t);
 }
 addEventListener("scroll", scrolled, { passive: true });
 scrolled();
@@ -42,27 +47,31 @@ async function retry<T>(get: (attempt: number, last: unknown) => Promise<T>): Pr
     }
   }
 }
+// The film goes first: it is what people see meanwhile. A slow one does not hold up the rest for long.
+const first = Promise.race([film.whole, new Promise((r) => setTimeout(r, 2500))]);
 // Some browsers remember a failed import for as long as the page is open, so a new try needs a new address. The error names the old one.
-const code = retry<typeof import("./scene.ts")>((n, last) => {
+const code = first.then(() => retry<typeof import("./scene.ts")>((n, last) => {
   const url = n ? /https?:\/\/[^\s?]+\.js/.exec(String(last))?.[0] : undefined;
   return url ? import(/* @vite-ignore */ `${url}?retry=${n}`) : import("./scene.ts");
-});
-const model = retry(async () => {
+}));
+const model = first.then(() => retry(async () => {
   const r = await fetch("/models/board.glb");
   if (!r.ok) throw new Error(`The model answered ${r.status}`);
   return r.arrayBuffer();
-});
+}));
 // Only the lettering on the machine needs it, so go on without it.
 const font = Promise.race([document.fonts.load('700 100px "Archivo Wide"').catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
 model.catch(() => {}); // start() reports it
 
 async function start() {
-  // All three have been on their way since the page opened.
   const [{ createMachine }, board] = await Promise.all([code, model, font]);
-  machine = await createMachine($<HTMLCanvasElement>("canvas", stage), $$(".tag", stage), still, board);
-  scrolled();
+  const canvas = $<HTMLCanvasElement>(".scene", stage);
+  machine = await createMachine(canvas, $$(".tag", stage), still, board);
+  Object.assign(canvas, { machine }); // for scripts/film.ts
+  machine.set(position(), true); // take over where the film is
   machine.play(true);
   document.body.classList.add("ready3d");
+  setTimeout(() => { film?.stop(); film = null; scrolled(); }, 600); // once the 3D has faded in over it
   addEventListener("resize", () => { machine!.resize(); scrolled(); });
   if (matchMedia("(pointer: fine)").matches) story.addEventListener("pointermove", (e) => machine!.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
   let seen = true;
@@ -72,7 +81,13 @@ async function start() {
 // The words come first. Without 3D support, the picture of the server stays.
 const soon = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200));
 // The limit matters: someone who scrolls at once keeps the browser busy, and it would wait and wait.
-soon(() => start().catch((e) => { document.body.classList.add("no3d"); scrolled(); console.info("3D is not available here:", e instanceof Error ? e.message : e); }), { timeout: 500 });
+soon(() => start().catch(async (e) => {
+  machine = null;
+  // The film tells the same story, so it stays. Without it, the words get a plain page.
+  if (!(await film?.whole)) { film?.stop(); film = null; document.body.classList.add("no3d"); }
+  scrolled();
+  console.info("3D is not available here:", e instanceof Error ? e.message : e);
+}), { timeout: 500 });
 
 // Product screens
 const tabs = $$<HTMLButtonElement>(".picks button");
