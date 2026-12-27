@@ -1,7 +1,7 @@
 /** The front page: the scroll story, the product screens and the latest updates. */
 import { $, $$ } from "./common.ts";
 import type { Machine } from "./scene.ts";
-import { STACKED } from "./layout.ts";
+import { sky, STACKED } from "./layout.ts";
 import { createFilm, type Film } from "./film.ts";
 
 const stacked = matchMedia(STACKED), story = $(".story"), stage = $(".stage"), beats = $$(".beat"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,7 +13,7 @@ const texts = beats.map((b) => b.querySelector<HTMLElement>(":scope > div") ?? b
 
 /** 0 at the top, and a whole number each time a text reaches its place: mid-screen, or below the picture on a phone. */
 function position(): number {
-  const place = innerHeight * (stacked.matches ? 0.77 : 0.5), mid = scrollY + place;
+  const place = innerHeight * (stacked.matches ? 0.8 : 0.5), mid = scrollY + place;
   const stops = texts.map((x, i) => (i ? x.getBoundingClientRect().top + scrollY + x.offsetHeight / 2 : place));
   if (mid <= stops[0]!) return 0;
   for (let i = 1; i < stops.length; i++) if (mid < stops[i]!) return i - 1 + (mid - stops[i - 1]!) / (stops[i]! - stops[i - 1]!);
@@ -22,17 +22,23 @@ function position(): number {
 
 function scrolled() {
   if (document.body.classList.contains("no3d")) {
-    texts.forEach((x) => (x.style.opacity = "1"));
-    document.body.dataset.tone = scrollY < 60 ? "orange" : "light";
+    texts.forEach((x) => [x, ...x.children as HTMLCollectionOf<HTMLElement>].forEach((e) => (e.style.opacity = "")));
+    document.body.dataset.tone = scrollY < 60 ? "paper" : "light";
     return;
   }
   const t = position(), past = story.getBoundingClientRect().bottom < 60;
   machine?.set(t);
   film?.set(t);
-  const seen = film ? film.shown() : t; // the colours follow the picture that is really there
-  document.body.dataset.tone = past ? "light" : seen < 0.35 ? "orange" : seen < 3.5 ? "paper" : "dark";
+  const seen = film ? film.shown() : t;
+  if (!machine) sky(seen); // the colours follow the picture that is really there
+  document.body.dataset.tone = past ? "light" : seen < 3.5 ? "paper" : "dark";
   // A text fades as it leaves, so it never sits on top of the machine.
-  texts.forEach((x, i) => (x.style.opacity = i === 4 && t >= 4 ? "1" : String(Math.max(0, Math.min(1, (0.52 - Math.abs(t - i)) / 0.2)))));
+  const part = (n: number) => Math.max(0, Math.min(1, n));
+  texts.forEach((x, i) => {
+    x.style.opacity = String(i === 4 && t >= 4 ? 1 : part((0.52 - Math.abs(t - i)) / 0.2));
+    // On a phone the machine is above the words: each line is gone before it reaches it.
+    for (const line of x.children as HTMLCollectionOf<HTMLElement>) line.style.opacity = stacked.matches ? String(Math.max(i ? 0 : 1 - scrollY / 60, part((line.getBoundingClientRect().top / innerHeight - (i ? 0.52 : 0.47)) / 0.03))) : "";
+  });
 }
 addEventListener("scroll", scrolled, { passive: true });
 scrolled();

@@ -9,9 +9,9 @@
  * The case is modelled here. The circuit board is "Circuit Board" by
  * Benny Weimer, from Poly Haven (CC0).
  */
-import { STACKED } from "./layout.ts";
+import { nightAt, sky, STACKED } from "./layout.ts";
 import {
-  NeutralToneMapping, AdditiveBlending, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight, DoubleSide,
+  NeutralToneMapping, AdditiveBlending, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide,
   ExtrudeGeometry, Group, InstancedMesh, Line, LineBasicMaterial, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Path,
   PerspectiveCamera, PCFShadowMap, PlaneGeometry, PMREMGenerator, Quaternion, RepeatWrapping, Scene, ShadowMaterial, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry,
   Vector3, WebGLRenderer, type Material, type Object3D,
@@ -42,7 +42,7 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
   renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-  const scene = new Scene(), camera = new PerspectiveCamera(26, 1, 0.5, 80), night = new Color(NIGHT), paper = new Color(PAPER), orange = new Color(ORANGE), back = new Color();
+  const scene = new Scene(), camera = new PerspectiveCamera(26, 1, 0.5, 80), night = new Color(NIGHT), paper = new Color(PAPER), back = new Color();
   scene.environment = studio(renderer);
 
   const key = new DirectionalLight("#ffffff", 2.6);
@@ -57,6 +57,11 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
+  // The one big piece of orange: the server stands on it until the story begins.
+  const spot = new Mesh(new CircleGeometry(3.95, 128), new MeshBasicMaterial({ color: ORANGE, toneMapped: false }));
+  spot.rotation.x = -Math.PI / 2;
+  spot.position.set(0.3, -0.012, 0);
+  scene.add(spot);
 
   // ---- Materials ----
   const steel = new MeshStandardMaterial({ color: "#33383a", metalness: 0.85, roughness: 0.42 });
@@ -331,8 +336,12 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
     }
 
     // Colour and light
-    const nightness = ease(t, 3.2, 3.8);
-    back.copy(orange).lerp(paper, ease(t, 0.12, 0.6)).lerp(night, nightness);
+    const nightness = nightAt(t);
+    sky(t);
+    back.copy(paper).lerp(night, nightness);
+    const stand = 1 - ease(t, 0.08, 0.62);
+    spot.visible = stand > 0.001;
+    spot.scale.setScalar(Math.max(0.001, stand));
     scene.background = back;
     scene.environmentIntensity = lerp(1.05, 0.62, nightness);
     key.intensity = lerp(2.6, 1.5, nightness);
@@ -346,11 +355,11 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
     camera.position.y += py * -0.55;
     const i = clamp(Math.floor(local), 0, 3), zoom = lerp(views[i]!.zoom, views[i + 1]!.zoom, clamp(local - i, 0, 1));
     const tight = clamp((camera.aspect - 0.46) / 0.54, 0, 1), room = clamp((camera.aspect - 1) / 0.5, 0, 1);
-    camera.position.multiplyScalar(wide ? lerp(1.42, 1, room) : lerp(lerp(1.96, 1.5, first), lerp(1.34, 1.12, first), tight)).add(v);
+    camera.position.multiplyScalar(wide ? lerp(1.42, 1, room) : lerp(lerp(1.96, 1.5, first), lerp(1.34, 1.12, first), tight) * (1 + 0.16 * during(t, 1.3, 1.8, 2.3, 2.9))).add(v); // further back while the case is at its longest
     camera.lookAt(v);
     camera.zoom = zoom * lerp(1, 1.12, clamp((camera.aspect - 1.6) / 0.6, 0, 1));
     // Leave room for the words: beside them on a wide screen, above them on a phone.
-    const side = lerp(0, lerp(0.205, 0.25, first), wide), lift = lerp(lerp(0.17 + tight * 0.025, 0.2, first), first * -0.13, wide);
+    const side = lerp(0, lerp(0.205, 0.25, first), wide), lift = lerp(lerp(0.2 + tight * 0.01, 0.2, first), first * -0.13, wide);
     camera.setViewOffset(cw, ch, -cw * side, ch * lift, cw, ch);
   }
 

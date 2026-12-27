@@ -95,7 +95,7 @@ The circuit board is "Circuit Board" by Benny Weimer, from Poly Haven, released 
 
 ## The film of the front page
 
-The 3D scene takes a while to download on a first visit. Until it is ready, `web/src/film.ts` plays small pictures of it that follow the scrolling (`public/story-wide.bin` and `public/story-tall.bin`). Browsers without 3D keep the film. After a change to `web/src/scene.ts`, make them again:
+The 3D scene takes a while to download on a first visit. Until it is ready, `web/src/film.ts` plays small pictures of it that follow the scrolling (`public/story-wide.bin` and `public/story-tall.bin`). Browsers without 3D keep the film. After a change to `web/src/scene.ts`, make them again. This also renews the still pictures and `social.jpg`, the picture for shared links:
 
 ```
 npm run build && npm run film && npm run build

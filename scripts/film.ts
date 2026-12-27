@@ -1,5 +1,6 @@
 /**
- * Films the front page's 3D story into public/story-wide.bin and public/story-tall.bin (see web/src/film.ts).
+ * Films the front page's 3D story into public/story-wide.bin and public/story-tall.bin (see web/src/film.ts),
+ * and takes its still pictures: poster.webp, poster-phone.webp and social.jpg (for shared links).
  * Run `npm run build` first, then `npm run film`, then build again. Needs Google Chrome; CHROME= names another one.
  */
 import { spawn } from "node:child_process";
@@ -21,7 +22,7 @@ const site = `http://127.0.0.1:${(server.address() as { port: number }).port}/`;
 // The five resting places first, then the steps between them, ever finer.
 const order = [8, 16, 24, 32, 4, 12, 20, 28, 2, 6, 10, 14, 18, 22, 26, 30, ...Array.from({ length: 16 }, (_, i) => i * 2 + 1)];
 
-async function film(name: string, port: number, width: number, height: number, scale: number, quality: number) {
+async function film(name: string, poster: string, port: number, width: number, height: number, scale: number, quality: number) {
   const profile = mkdtempSync(join(tmpdir(), "forktrix-film-"));
   const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--no-first-run", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
   try {
@@ -42,11 +43,24 @@ async function film(name: string, port: number, width: number, height: number, s
       if (i > 300) throw new Error("The 3D scene did not start");
       await new Promise((r) => setTimeout(r, 100));
     }
+    if (width > height) {
+      await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+      await js(`dispatchEvent(new Event("resize")); new Promise((r) => setTimeout(r, 900))`);
+      writeFileSync(join(root, "public/social.jpg"), Buffer.from((await send("Page.captureScreenshot", { format: "jpeg", quality: 86 })).data, "base64"));
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: false });
+      await js(`dispatchEvent(new Event("resize")); frame()`);
+    }
     await js(`document.head.append(Object.assign(document.createElement("style"), { textContent: ".bar,.beats,.tags,.poster,.film{display:none!important}.stage canvas{opacity:1!important;transition:none!important}" })); document.querySelector("canvas.scene").machine.play(false)`);
+    const shoot = async (format: string, quality: number) => Buffer.from((await send("Page.captureScreenshot", { format, quality })).data, "base64");
+    const size = (deviceScaleFactor: number) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor, mobile: false }).then(() => js("dispatchEvent(new Event('resize')); frame()"));
+    await size(2);
+    await js(`document.querySelector("canvas.scene").machine.set(0, true); frame()`);
+    writeFileSync(join(root, "public", poster), await shoot("webp", 72));
+    await size(scale);
     const pictures: Buffer[] = [];
     for (const at of order) {
       await js(`document.querySelector("canvas.scene").machine.set(${at / 8}, true); frame()`);
-      pictures.push(Buffer.from((await send("Page.captureScreenshot", { format: "webp", quality })).data, "base64"));
+      pictures.push(await shoot("webp", quality));
     }
     const head = Buffer.alloc(1 + order.length * 5);
     head.writeUInt8(order.length, 0);
@@ -60,5 +74,5 @@ async function film(name: string, port: number, width: number, height: number, s
     rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
   }
 }
-await Promise.all([film("story-wide.bin", 9571, 1440, 900, 0.8, 50), film("story-tall.bin", 9572, 390, 844, 1.5, 50)]);
+await Promise.all([film("story-wide.bin", "poster.webp", 9571, 1440, 900, 0.8, 50), film("story-tall.bin", "poster-phone.webp", 9572, 390, 844, 1.5, 50)]);
 process.exit(0);
