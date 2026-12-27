@@ -1,0 +1,7 @@
+[
+  {"group": "Get started", "pages": ["index", "install", "update"]},
+  {"group": "Use the dashboard", "pages": ["dashboard", "drive", "automations", "deployments", "domains", "remote-access"]},
+  {"group": "Tutorials", "pages": ["publish-a-frontend", "node-postgres"]},
+  {"group": "Reference", "pages": ["commands", "how-it-works", "security"]},
+  {"group": "Help", "pages": ["troubleshooting", "changelog"]}
+]

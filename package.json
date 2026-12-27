@@ -1,0 +1,30 @@
+{
+  "name": "forktrix-application-web",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/geist-mono": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "better-auth": "^1.7.32",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  },
+  "scripts": {
+    "dev": "npm run build && npm run db:local && wrangler dev --port 4810 --ip 127.0.0.1",
+    "build": "node scripts/content.ts && vite build",
+    "test": "npm run build && node --test tests/*.test.ts",
+    "check": "node scripts/content.ts && tsc -p . && tsc -p server",
+    "db:local": "wrangler d1 migrations apply forktrix --local",
+    "deploy": "npm run check && npm run build && wrangler d1 migrations apply forktrix --remote && wrangler deploy"
+  }
+}

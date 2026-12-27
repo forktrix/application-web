@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forktrix-web",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Everything else is a plain file, served without running any code.
+    "run_worker_first": ["/api/*", "/admin*", "/docs", "/docs/*", "!/docs/assets/fonts/*", "!/docs/assets/docs.css", "!/docs/assets/docs.js", "!/docs/assets/logo.svg"]
+  },
+  "d1_databases": [
+    // "npx wrangler d1 create forktrix" prints the real id. See README.md.
+    { "binding": "DB", "database_name": "forktrix", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  // Going live on the real address replaces whatever it shows today.
+  // "routes": [{ "pattern": "forktrix.com", "custom_domain": true }],
+  "vars": { "SITE_URL": "https://forktrix.com" },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- include head -->
+<link rel="stylesheet" href="./src/pages.css">
+<title>Your account · Forktrix</title>
+</head>
+<body>
+<!-- include header -->
+<main id="content" class="account" hidden>
+  <div class="title"><div><h1>Your account</h1><p id="who"></p></div><button type="button" id="out">Sign out</button></div>
+  <p class="editor" id="editor" hidden>You can edit this website. <a href="/admin">Open the admin</a></p>
+  <section><h2>Name</h2><form id="name"><input name="name" aria-label="Name" autocomplete="name" maxlength="80" required><button>Save</button></form></section>
+  <section><h2>Signing in</h2><div><p id="ways"></p><p><a href="/sign-in#reset" id="password">Choose a new password</a></p></div></section>
+  <section><h2>Where you are signed in</h2><ul id="places"></ul></section>
+  <section><h2>Delete account</h2><div><p>This removes your name, email address and sign-ins from forktrix.com for good. Forktrix on your own server keeps working.</p><button type="button" class="stop" id="delete">Delete my account</button></div></section>
+  <p class="problem" id="problem" role="alert" hidden></p>
+</main>
+<dialog id="sure"><form method="dialog"><h2>Delete your account?</h2><p>This cannot be undone.</p><div class="row"><button value="">Keep it</button><button class="stop" value="yes">Delete my account</button></div></form></dialog>
+<script type="module" src="./src/account.ts"></script>
+</body>
+</html>

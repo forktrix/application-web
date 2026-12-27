@@ -1,0 +1,37 @@
+<div class="scroll" tabindex="0" role="region" aria-label="Diagram"><svg class="diagram big" viewBox="0 0 1280 600" role="img" aria-labelledby="map-title">
+  <title id="map-title">Visitors reach your apps through Cloudflare. You reach the dashboard directly or over Tailscale. Everything else runs inside your server.</title>
+  <rect class="house" x="560" y="16" width="704" height="568" rx="14"/><text class="t-big" x="590" y="60">Your server</text>
+  <g class="wires">
+    <path id="w1" d="M190 150H310"/><path id="w2" d="M480 150H600"/><path id="w3" d="M760 150H830"/><path id="w4" d="M190 430H600"/>
+    <path id="w5" d="M790 400C830 400 820 215 860 200"/><path id="w6" d="M790 420C830 420 820 330 860 330"/><path id="w7" d="M790 440C830 440 820 440 860 440"/><path id="w8" d="M790 460C830 460 820 535 860 535"/>
+  </g>
+  <g class="go"><path d="M190 150H310"/><path d="M480 150H600"/><path d="M760 150H830"/></g>
+  <g class="go cool"><path d="M190 430H600"/><path d="M790 400C830 400 820 215 860 200"/><path d="M790 420C830 420 820 330 860 330"/><path d="M790 440H860"/><path d="M790 460C830 460 820 535 860 535"/></g>
+  <g class="node"><rect x="20" y="104" width="170" height="92" rx="8"/><text class="t" x="105" y="146">Visitors</text><text class="s" x="105" y="170">anywhere</text></g>
+  <g class="node hot"><rect x="310" y="104" width="170" height="92" rx="8"/><text class="t" x="395" y="146">Cloudflare</text><text class="s" x="395" y="170">DNS and HTTPS</text></g>
+  <g class="node"><rect x="600" y="104" width="160" height="92" rx="8"/><text class="t" x="680" y="146">Tunnel</text><text class="s" x="680" y="170">opened from inside</text></g>
+  <g class="node"><rect x="830" y="104" width="404" height="110" rx="8"/><text class="t" x="1032" y="146">Your apps</text><text class="s" x="1032" y="170">websites, APIs, workers, scheduled jobs</text><text class="s" x="1032" y="192">under their own account</text></g>
+  <g class="node"><rect x="20" y="384" width="170" height="92" rx="8"/><text class="t" x="105" y="426">You</text><text class="s" x="105" y="450">laptop or phone</text></g>
+  <g class="node hot"><rect x="600" y="360" width="190" height="140" rx="8"/><text class="t" x="695" y="418">Forktrix</text><text class="s" x="695" y="442">dashboard, builds</text><text class="s" x="695" y="462">and health checks</text></g>
+  <g class="node"><rect x="860" y="288" width="374" height="76" rx="8"/><text class="t" x="1047" y="322">Drive</text><text class="s" x="1047" y="345">your files, on your disk</text></g>
+  <g class="node"><rect x="860" y="392" width="374" height="76" rx="8"/><text class="t" x="1047" y="426">Automations</text><text class="s" x="1047" y="449">n8n, running as you</text></g>
+  <g class="node"><rect x="860" y="496" width="374" height="76" rx="8"/><text class="t" x="1047" y="530">Terminal</text><text class="s" x="1047" y="553">a shell, in the browser</text></g>
+  <text class="s" x="395" y="412">home network or Tailscale</text>
+</svg></div>
+<svg class="diagram small" viewBox="0 0 360 624" role="img" aria-labelledby="map-title-2">
+  <title id="map-title-2">Visitors reach your apps through Cloudflare. You reach the dashboard directly or over Tailscale. Everything else runs inside your server.</title>
+  <rect class="house" x="0" y="214" width="360" height="410" rx="10"/><text class="t-big" x="16" y="600">Your server</text>
+  <g class="wires"><path d="M85 74V112"/><path d="M85 176V274"/><path d="M85 338V392"/><path d="M222 74V274"/><path d="M200 306C178 306 180 412 160 412"/><path d="M275 338V392"/><path d="M350 306H352V491H350"/><path d="M352 491V564H350"/></g>
+  <g class="go"><path d="M85 74V112"/><path d="M85 176V274"/><path d="M85 338V392"/></g>
+  <g class="go cool"><path d="M222 74V274"/><path d="M200 306C178 306 180 412 160 412"/><path d="M275 338V392"/></g>
+  <g class="node out"><rect x="10" y="10" width="150" height="64" rx="7"/><text class="t" x="85" y="39">Visitors</text><text class="s" x="85" y="58">anywhere</text></g>
+  <g class="node out"><rect x="200" y="10" width="150" height="64" rx="7"/><text class="t" x="275" y="39">You</text><text class="s" x="275" y="58">laptop or phone</text></g>
+  <g class="node hot"><rect x="10" y="112" width="150" height="64" rx="7"/><text class="t" x="85" y="141">Cloudflare</text><text class="s" x="85" y="160">DNS and HTTPS</text></g>
+  <g class="node"><rect x="10" y="274" width="150" height="64" rx="7"/><text class="t" x="85" y="303">Tunnel</text><text class="s" x="85" y="322">opened from inside</text></g>
+  <g class="node hot"><rect x="200" y="274" width="150" height="64" rx="7"/><text class="t" x="275" y="303">Forktrix</text><text class="s" x="275" y="322">builds and checks</text></g>
+  <g class="node"><rect x="10" y="392" width="150" height="64" rx="7"/><text class="t" x="85" y="421">Your apps</text><text class="s" x="85" y="440">under their own user</text></g>
+  <g class="node"><rect x="200" y="392" width="150" height="64" rx="7"/><text class="t" x="275" y="421">Drive</text><text class="s" x="275" y="440">files on your disk</text></g>
+  <g class="node"><rect x="200" y="466" width="150" height="64" rx="7"/><text class="t" x="275" y="495">Automations</text><text class="s" x="275" y="514">n8n, running as you</text></g>
+  <g class="node"><rect x="200" y="540" width="150" height="64" rx="7"/><text class="t" x="275" y="569">Terminal</text><text class="s" x="275" y="588">in the browser</text></g>
+  <text class="s" x="284" y="148">home network</text><text class="s" x="284" y="166">or Tailscale</text>
+</svg>

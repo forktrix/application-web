@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Forktrix</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/docs/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/admin.css">
+<script>try{var t=localStorage.getItem("docs-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/admin"><img src="/docs/assets/logo.svg" width="30" height="24" alt=""><span>Forktrix</span><span class="soft">Admin</span></a>
+  <a class="view" href="#people" id="to-people" hidden>People</a>
+  <a class="view" href="/" target="_blank">View site</a>
+  <a class="view" href="/account">Account</a>
+  <button type="button" class="plain" id="theme">Light / dark</button>
+</header>
+<div class="shell">
+  <nav aria-label="Pages and updates">
+    <div class="new"><button type="button" class="primary" data-new="updates">New update</button><button type="button" data-new="pages">New page</button></div>
+    <div id="list"></div>
+  </nav>
+  <main id="start" hidden>
+    <h1>Write for forktrix.com</h1>
+    <p class="lede">Choose something on the left, or start something new. Your text is saved while you type, and nobody sees it until you publish.</p>
+    <dl>
+      <dt>New update</dt><dd>A short post about something you added or fixed. It appears on the What's new page, and the newest four are on the front page of the site.</dd>
+      <dt>New page</dt><dd>A guide that stays in the menu, such as how to use a new feature.</dd>
+      <dt>Publish</dt><dd>Checks every link and picture, then rebuilds the site. If something is wrong, the site stays as it was and you are told what to fix.</dd>
+    </dl>
+    <section id="drafts"></section>
+  </main>
+  <main id="people" hidden>
+    <h1>People</h1>
+    <p class="lede">Everyone with an account. An editor can write and publish articles. Only owners can see this page.</p>
+    <input type="search" id="find" placeholder="Find by name or email" aria-label="Find by name or email">
+    <p id="count" class="hint" role="status"></p>
+    <table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Access</th></tr></thead><tbody></tbody></table>
+  </main>
+  <main id="edit" hidden>
+    <div class="head">
+      <div class="what"><h1 id="heading"></h1><p id="status" role="status"></p></div>
+      <div class="acts">
+        <details class="more"><summary>More</summary><div>
+          <a id="full" target="_blank">Preview the whole page</a>
+          <a id="public" target="_blank">Open the published page</a>
+          <button type="button" id="discard"></button>
+          <button type="button" id="offline">Take off the site</button>
+          <label id="history">Earlier versions<select></select></label>
+        </div></details>
+        <button type="button" class="primary" id="publish">Publish</button>
+      </div>
+    </div>
+    <p id="problem" role="alert" hidden></p>
+    <form id="fields" autocomplete="off"></form>
+    <div class="panes">
+      <section class="write" aria-label="Text">
+        <div class="tools" role="toolbar" aria-label="Formatting"></div>
+        <p class="hint" id="html-hint" hidden>The docs home page has its own layout, written in HTML. Change the words between the tags and leave the tags as they are.</p>
+        <textarea id="body" aria-label="Text of the page" spellcheck="true"></textarea>
+      </section>
+      <section class="see" aria-label="Preview"><iframe id="preview" title="Preview" sandbox="allow-same-origin"></iframe></section>
+    </div>
+  </main>
+</div>
+<dialog id="ask"><form method="dialog"><h2></h2><p></p><label><span></span><input type="text" maxlength="120"></label><div class="row"><button type="button" class="cancel">Cancel</button><button class="primary" value="ok"></button></div></form></dialog>
+<dialog id="link"><form method="dialog"><h2>Add a link</h2>
+  <label><span>Words to click</span><input type="text" name="text" required></label>
+  <label><span>A page in these docs</span><select name="page"></select></label>
+  <label><span>Or a web address</span><input type="url" name="url" placeholder="https://"></label>
+  <div class="row"><button type="button" class="cancel">Cancel</button><button class="primary" value="ok">Add link</button></div></form></dialog>
+<dialog id="pic"><form method="dialog"><h2>Add a picture</h2>
+  <div class="upload"><label><span>Upload from this computer</span><input type="file" name="light" accept="image/*"></label>
+  <label><span>Dark version (optional)</span><input type="file" name="dark" accept="image/*"></label>
+  <label><span>Short name</span><input type="text" name="name" placeholder="drive-search" maxlength="50"></label></div>
+  <p class="hint">Location and camera details are removed. Still check that the picture shows no passwords, addresses or private names.</p>
+  <p class="or">Or choose one you already have</p><div class="library" role="radiogroup" aria-label="Pictures"></div>
+  <label><span>What it shows, for people who cannot see it</span><input type="text" name="alt" required></label>
+  <label><span>Caption under the picture (optional)</span><input type="text" name="caption"></label>
+  <p class="bad" role="alert" hidden></p>
+  <div class="row"><button type="button" class="cancel">Cancel</button><button class="primary" value="ok">Add picture</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="./src/admin.js"></script>
+</body>
+</html>

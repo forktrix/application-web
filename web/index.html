@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- include head -->
+<title>Forktrix: turn any server into your own cloud</title>
+<meta name="description" content="Forktrix runs on a Linux machine you already have. Push to Git and it builds and publishes your apps, stores your files and runs your automations.">
+<meta property="og:title" content="Turn any server into your own cloud">
+<meta property="og:description" content="Forktrix runs on a Linux machine you already have. Push to Git and it builds and publishes your apps, stores your files and runs your automations.">
+<meta property="og:image" content="https://forktrix.com/social.jpg">
+<meta property="og:url" content="https://forktrix.com/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="front" data-tone="orange">
+<!-- include header -->
+<main id="content">
+<section class="story" aria-label="How Forktrix works">
+  <div class="stage" aria-hidden="true">
+    <picture><source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="/poster-phone.webp"><img class="poster" src="/poster.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <canvas></canvas>
+    <div class="tags">
+      <p class="tag left" data-at="-1.55,1.75,-1.7" data-when="0.72,1.3"><b>Processor and memory</b> build and run your apps</p>
+      <p class="tag" data-at="-1.1,1.36,4.9" data-when="0.72,1.3"><b>Disks</b> hold your Drive</p>
+      <p class="tag left" data-at="-1.95,3.6,-1.25" data-when="1.75,3.06"><b>Live</b> what people use now</p>
+      <p class="tag" data-at="1.95,3.2,-1.25" data-when="1.85,2.74"><b>New</b> being built</p>
+      <p class="tag" data-at="1.95,3.2,-1.25" data-when="2.78,3.42"><b>Now live</b> passed its check</p>
+      <p class="tag" data-at="1.25,6.1,-1.2" data-when="3.8,5"><b>Cloudflare</b> adds HTTPS</p>
+      <p class="tag" data-at="0.3,2.9,-1.2" data-when="3.8,5"><b>Tunnel</b> opened by your server</p>
+    </div>
+  </div>
+  <div class="beats">
+    <div class="beat first">
+      <h1>Turn any server into your own cloud.</h1>
+      <p>Forktrix runs on a Linux machine you already have. Push to Git, and it builds and publishes your apps. It also stores your files and runs your automations.</p>
+      <p class="acts"><a class="button" href="/docs/">Read the documentation</a><a class="button line" href="https://github.com/forktrix">GitHub</a></p>
+    </div>
+    <div class="beat"><div>
+      <h2>Start with the machine you have</h2>
+      <p>An old desktop, a mini PC or a rack server. If it runs a recent 64-bit Linux, it is ready.</p>
+      <p>Forktrix installs next to what is already there. Your disks, your desktop and your login stay as they are, and one command removes it again.</p>
+    </div></div>
+    <div class="beat"><div>
+      <h2>Push your code. It gets built.</h2>
+      <p>Connect a Git repository once. Forktrix checks it every two minutes, picks up new commits, and runs your build on the machine.</p>
+      <p>Websites, APIs, background workers and scheduled jobs all work the same way.</p>
+    </div></div>
+    <div class="beat"><div>
+      <h2>Visitors move only when it works</h2>
+      <p>The new version starts beside the old one and has to pass a health check. Then visitors move across.</p>
+      <p>If the check fails, the old version simply stays live. The last five builds are kept, so going back takes seconds.</p>
+    </div></div>
+    <div class="beat"><div>
+      <h2>Live, on your own domain</h2>
+      <p>Your server opens a connection out to Cloudflare, and visitors arrive through it over HTTPS.</p>
+      <p>No public address, no router settings and no open ports. It works from home, the office or a college network.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="products-head"><h2>One dashboard for the whole machine</h2><p>The dashboard runs on your server and opens in any browser. These are real screens, with sample data.</p></div>
+  <div class="viewer">
+    <div class="picks" role="tablist" aria-label="Products" aria-orientation="vertical">
+      <button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="true"><b>Deployments</b><span>Run apps straight from Git, with live logs and rollback.</span></button>
+      <button type="button" role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1"><b>Domains</b><span>Put your own name on an app, with HTTPS.</span></button>
+      <button type="button" role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1"><b>Drive</b><span>Files and photos on your own disk.</span></button>
+      <button type="button" role="tab" id="t4" aria-controls="v4" aria-selected="false" tabindex="-1"><b>Automations</b><span>Visual workflows, powered by n8n.</span></button>
+      <button type="button" role="tab" id="t5" aria-controls="v5" aria-selected="false" tabindex="-1"><b>Terminal</b><span>A shell on the server, in the browser.</span></button>
+    </div>
+    <div class="screens">
+      <figure role="tabpanel" id="v1" aria-labelledby="t1"><img src="/docs/assets/img/deployments-light.webp" width="2080" height="1141" loading="lazy" alt="The Deployments page listing five apps with their status and address"><figcaption><a href="/docs/deployments">How Deployments works</a></figcaption></figure>
+      <figure role="tabpanel" id="v2" aria-labelledby="t2" hidden><img src="/docs/assets/img/domains-connected-light.webp" width="2080" height="1300" loading="lazy" alt="The Domains page with three example domains, all active"><figcaption><a href="/docs/domains">How Domains works</a></figcaption></figure>
+      <figure role="tabpanel" id="v3" aria-labelledby="t3" hidden><img src="/docs/assets/img/drive-photos-light.webp" width="2080" height="1300" loading="lazy" alt="A Drive folder showing photo thumbnails"><figcaption><a href="/docs/drive">How Drive works</a></figcaption></figure>
+      <figure role="tabpanel" id="v4" aria-labelledby="t4" hidden><img src="/docs/assets/img/automations-editor-light.webp" width="2080" height="1167" loading="lazy" alt="A backup workflow in the n8n editor inside the dashboard"><figcaption><a href="/docs/automations">How Automations works</a></figcaption></figure>
+      <figure role="tabpanel" id="v5" aria-labelledby="t5" hidden><img src="/docs/assets/img/terminal-light.webp" width="2080" height="1040" loading="lazy" alt="A terminal open in the dashboard"><figcaption><a href="/docs/dashboard#terminal">About the terminal</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="map" id="how">
+  <h2>Everything stays on your server</h2>
+  <p class="under">One small service on the machine does the work. There is no Forktrix server on the internet that your files or visitors pass through.</p>
+  <!-- include map -->
+</section>
+
+<section class="choose">
+  <h2>What changes when you own the server</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison"><table>
+    <thead><tr><td></td><th scope="col">Renting from a cloud platform</th><th scope="col">Your machine, with Forktrix</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cost</th><td>A bill that grows with apps, storage and traffic</td><td>Forktrix is free. You pay for electricity and your internet connection.</td></tr>
+      <tr><th scope="row">Your files</th><td>On the company's disks</td><td>On your disk, as ordinary files you can open without Forktrix</td></tr>
+      <tr><th scope="row">Limits</th><td>Set by your plan</td><td>Set by your hardware</td></tr>
+      <tr><th scope="row">When the power goes out</th><td>Another data centre can take over</td><td>Your apps are offline until it is back, then start by themselves</td></tr>
+      <tr><th scope="row">Backups</th><td>Often included, or an extra</td><td>Up to you for now. Built-in backups are planned.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="fits">
+  <div><h2>It runs where Linux runs</h2><p>Debian and Red Hat families, on ordinary PC processors or ARM64. You install from a Mac or Linux laptop, and a setup wizard shows every change before making it.</p><p><a href="/docs/install">Read the install guide</a></p></div>
+  <dl>
+    <div><dt>Fedora</dt><dd>40 or newer</dd></div>
+    <div><dt>Ubuntu</dt><dd>22.04 or newer</dd></div>
+    <div><dt>Debian</dt><dd>12 or newer</dd></div>
+    <div><dt>RHEL, Rocky, Alma</dt><dd>9 or newer</dd></div>
+    <div><dt>CentOS Stream</dt><dd>9 or newer</dd></div>
+  </dl>
+</section>
+
+<section class="safe">
+  <h2>Kept apart, on purpose</h2>
+  <div class="safe-text">
+    <p><b>The service cannot take over the machine.</b> It has its own account, with no login and no administrator rights. Anything bigger needs a command that you run yourself.</p>
+    <p><b>Your apps cannot see your files.</b> They run under a separate account, away from home folders and from Forktrix's own data.</p>
+    <p><b>Your dashboard never becomes public.</b> Only the domains you add lead to an app. The dashboard is not reachable through them.</p>
+    <p><b>Your password is not saved.</b> The wizard uses it once to connect, then forgets it.</p>
+  </div>
+  <p><a href="/docs/security">Read about security, including what is not covered yet</a></p>
+</section>
+
+<section class="now">
+  <div class="ready"><h2>Where the project is today</h2>
+    <p>Forktrix is at version 0.1, an early release. This is what works now, and what comes next.</p>
+    <div class="two"><div><h3>Ready</h3><ul><li>Deployments</li><li>Domains</li><li>Drive</li><li>Automations</li><li>Terminal</li><li>Remote access</li></ul></div><div><h3>Planned</h3><ul><li>One-click PostgreSQL</li><li>Deploys the moment you push</li><li>Backups to a second disk</li><li>Monitoring</li><li>AI models on your own graphics card</li></ul></div></div>
+  </div>
+  <div class="news" hidden><h2>What's new</h2><ul></ul><p><a href="/docs/changelog">All updates</a></p></div>
+</section>
+
+<section class="last">
+  <h2>Put that spare machine to work.</h2>
+  <p class="acts"><a class="button" href="/docs/install">Install Forktrix</a><a class="button line" href="https://github.com/forktrix">See it on GitHub</a></p>
+</section>
+</main>
+<!-- include footer -->
+<script type="module" src="./src/front.ts"></script>
+</body>
+</html>
