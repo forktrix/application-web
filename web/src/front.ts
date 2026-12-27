@@ -32,10 +32,34 @@ function scrolled() {
 addEventListener("scroll", scrolled, { passive: true });
 scrolled();
 
+/** One lost download must not cost the visitor the animation: try again after 1, 2 and 4 seconds. */
+async function retry<T>(get: (attempt: number, last: unknown) => Promise<T>): Promise<T> {
+  for (let n = 0, last: unknown; ; n++) {
+    try { return await get(n, last); } catch (e) {
+      if (n === 3) throw e;
+      last = e;
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** n));
+    }
+  }
+}
+// Some browsers remember a failed import for as long as the page is open, so a new try needs a new address. The error names the old one.
+const code = retry<typeof import("./scene.ts")>((n, last) => {
+  const url = n ? /https?:\/\/[^\s?]+\.js/.exec(String(last))?.[0] : undefined;
+  return url ? import(/* @vite-ignore */ `${url}?retry=${n}`) : import("./scene.ts");
+});
+const model = retry(async () => {
+  const r = await fetch("/models/board.glb");
+  if (!r.ok) throw new Error(`The model answered ${r.status}`);
+  return r.arrayBuffer();
+});
+// Only the lettering on the machine needs it, so go on without it.
+const font = Promise.race([document.fonts.load('700 100px "Archivo Wide"').catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
+model.catch(() => {}); // start() reports it
+
 async function start() {
-  const { createMachine } = await import("./scene.ts");
-  await document.fonts.load('700 100px "Archivo Wide"');
-  machine = await createMachine($<HTMLCanvasElement>("canvas", stage), $$(".tag", stage), still);
+  // All three have been on their way since the page opened.
+  const [{ createMachine }, board] = await Promise.all([code, model, font]);
+  machine = await createMachine($<HTMLCanvasElement>("canvas", stage), $$(".tag", stage), still, board);
   scrolled();
   machine.play(true);
   document.body.classList.add("ready3d");

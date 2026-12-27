@@ -35,7 +35,7 @@ export interface Machine {
   play(on: boolean): void;
 }
 
-export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLElement[], still: boolean): Promise<Machine> {
+export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLElement[], still: boolean, model: ArrayBuffer): Promise<Machine> {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1;
@@ -154,7 +154,7 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
   // ---- Board ----
   const board = new Group();
   machine.add(board);
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/models/board.glb");
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model, "");
   gltf.scene.scale.setScalar(10);
   gltf.scene.position.set(0, 0.26, -1.18);
   gltf.scene.traverse((o) => {
