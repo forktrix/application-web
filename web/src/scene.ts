@@ -252,7 +252,7 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
 
   function pose(now: number) {
     // Each picture rests for a moment, so that its text can be read.
-    const n = Math.min(3, Math.floor(t)), local = n + ease(t - n, 0.12, 0.88), u = clamp(local / 4, 0, 1);
+    const n = clamp(Math.floor(t), 0, 3), local = n + ease(t - n, 0.12, 0.88), u = clamp(local / 4, 0, 1);
     const apart = during(t, 0.25, 0.95, 1.2, 1.75), lifted = during(t, 0.2, 0.9, 3.25, 3.8), away = during(t, 1.15, 1.75, 2.95, 3.4);
     lid.position.set(0, H + 0.12 + lifted * 2.5 + away * 7, away * -4);
     lid.rotation.x = lifted * -0.1 - away * 0.3;
@@ -343,7 +343,7 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
     const first = 1 - ease(t, 0.1, 0.7), swing = px * 0.12 + Math.sin(now * 0.25) * 0.025;
     camera.position.sub(v).applyAxisAngle(up, swing);
     camera.position.y += py * -0.55;
-    const i = Math.min(3, Math.floor(local)), zoom = lerp(views[i]!.zoom, views[i + 1]!.zoom, clamp(local - i, 0, 1));
+    const i = clamp(Math.floor(local), 0, 3), zoom = lerp(views[i]!.zoom, views[i + 1]!.zoom, clamp(local - i, 0, 1));
     const tight = clamp((camera.aspect - 0.46) / 0.54, 0, 1), room = clamp((camera.aspect - 1) / 0.5, 0, 1);
     camera.position.multiplyScalar(wide ? lerp(1.42, 1, room) : lerp(lerp(1.96, 1.5, first), lerp(1.34, 1.12, first), tight)).add(v);
     camera.lookAt(v);
@@ -383,7 +383,9 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
 
   function loop(now: number) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    requestAnimationFrame(loop); // first, so that one bad frame cannot stop the rest
+    // A frame's time is when it began, which can be before play() was called. Time must never run backwards here.
+    const dt = clamp((now - last) / 1000, 0, 0.05);
     last = now;
     draw(dt);
     // A computer that cannot keep up gets fewer pixels, once.
@@ -392,7 +394,6 @@ export async function createMachine(canvas: HTMLCanvasElement, labels: HTMLEleme
       renderer.shadowMap.autoUpdate = false;
       resize();
     } else if (dt < 0.02) frames = Math.max(0, frames - 1);
-    requestAnimationFrame(loop);
   }
 
   resize();

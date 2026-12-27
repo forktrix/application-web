@@ -24,7 +24,7 @@ function scrolled() {
     return;
   }
   const t = position(), past = story.getBoundingClientRect().bottom < 60;
-  document.body.dataset.tone = past ? "light" : t < 0.35 ? "orange" : t < 3.5 ? "paper" : "dark";
+  document.body.dataset.tone = past ? "light" : t < 0.35 || !machine ? "orange" : t < 3.5 ? "paper" : "dark";
   // A text fades as it leaves, so it never sits on top of the machine.
   texts.forEach((x, i) => (x.style.opacity = i === 4 && t >= 4 ? "1" : String(Math.max(0, Math.min(1, (0.52 - Math.abs(t - i)) / 0.2)))));
   machine?.set(t);
@@ -71,7 +71,8 @@ async function start() {
 }
 // The words come first. Without 3D support, the picture of the server stays.
 const soon = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200));
-soon(() => start().catch((e) => { document.body.classList.add("no3d"); scrolled(); console.info("3D is not available here:", e instanceof Error ? e.message : e); }));
+// The limit matters: someone who scrolls at once keeps the browser busy, and it would wait and wait.
+soon(() => start().catch((e) => { document.body.classList.add("no3d"); scrolled(); console.info("3D is not available here:", e instanceof Error ? e.message : e); }), { timeout: 500 });
 
 // Product screens
 const tabs = $$<HTMLButtonElement>(".picks button");
